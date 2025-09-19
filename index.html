@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Professora Carol</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body { background:#0D1B2A; color:#fff; scroll-behavior:smooth; position:relative; overflow-x:hidden; }
+#particles { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; }
+header { text-align:center; padding:100px 20px; }
+header h1 { font-size:3em; margin-bottom:10px; font-weight:700; background: linear-gradient(90deg, #FF6B6B, #FFD93D, #3DDC97, #9B5DE5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: all 0.5s ease; }
+header p { font-size:1.2em; color:#c0f0ff; margin:5px 0; }
+section { max-width:1000px; margin:100px auto; padding:0 20px; }
+h2 { margin-bottom:25px; font-size:2em; display:flex; align-items:center; gap:10px; background: linear-gradient(90deg,#FF6B6B,#FFD93D,#3DDC97,#9B5DE5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+/* Flip Cards */
+.cards-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; perspective: 1000px; }
+.flip-card { background:transparent; border:none; cursor:pointer; border-radius:15px; height:250px; }
+.flip-card-inner { position:relative; width:100%; height:100%; text-align:center; transition: transform 0.8s; transform-style: preserve-3d; }
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:15px; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; }
+.flip-card-front { color:#fff; font-weight:600; font-size:1em; }
+.flip-card-front i { font-size:2em; margin-bottom:10px; }
+.flip-card-back { color:#0D1B2A; transform: rotateY(180deg); background:linear-gradient(135deg,#FFD93D,#FF6B6B); }
+.flip-card-back a { display:inline-block; margin-top:10px; padding:10px 18px; color:#0D1B2A; border-radius:10px; font-weight:600; text-decoration:none; transition:0.3s; background:#fff; }
+.flip-card-back a:hover { transform:scale(1.05); }
+/* Habilidades */
+.skill { margin-bottom:25px; }
+.skill-name { margin-bottom:8px; font-weight:500; font-size:1em; }
+.skill-bar { width:100%; background:#14406c; border-radius:10px; overflow:hidden; height:24px; }
+.skill-progress { height:24px; width:0%; background:#3DDC97; text-align:right; color:#0D1B2A; line-height:24px; border-radius:10px; transition: width 2s; font-weight:500; }
+/* Hobbies */
+.hobby-list { display:flex; flex-wrap:wrap; gap:15px; }
+.hobby-item { background: linear-gradient(135deg,#3DDC97,#0D1B2A); padding:15px 20px; border-radius:15px; transition: transform 0.3s, background 0.5s; cursor:pointer; }
+.hobby-item:hover { transform: translateY(-5px); background: linear-gradient(135deg,#FFD93D,#FF6B6B); color:#0D1B2A; font-weight:600; }
+/* Contato */
+.contact p { font-size:1.1em; margin:8px 0; }
+.contact a { color:#ffcc00; font-weight:bold; text-decoration:none; }
+.contact a:hover { text-decoration:underline; }
+footer { text-align:center; padding:40px 20px; background:#1B263B; color:#c0f0ff; margin-top:60px; font-weight:300; font-size:0.95em; }
+@media(max-width:768px){ .cards-container{grid-template-columns:1fr;} header h1{font-size:2em;} .hobby-list{flex-direction:column;} }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<h1>Carol</h1>
+<p>Professora do Ensino Médio - Escola Estadual Nova Aparecida</p>
+<p>Área de Domínio: Tecnologia</p>
+</header>
+
+<section id="about">
+<h2><i class="fas fa-user"></i> Sobre Mim</h2>
+<p>
+Olá! 👋 Meu nome é <strong>Carol</strong> e sou professora de tecnologia do ensino médio na Escola Estadual Nova Aparecida. Tenho paixão por inovação e acredito que a educação se torna mais dinâmica quando conectada à tecnologia.
+</p>
+<p style="margin-top:15px;">
+Busco aprimorar minhas habilidades através de projetos criativos e atividades práticas, tornando o aprendizado dos meus alunos mais interativo e significativo. Minha missão é inspirar jovens a enxergar a tecnologia como caminho para transformar ideias em realidade. 🚀
+</p>
+</section>
+
+<section id="skills">
+<h2><i class="fas fa-lightbulb"></i> Habilidades</h2>
+<div class="skill"><div class="skill-name">Informática (Word, Excel, PowerPoint)</div><div class="skill-bar"><div class="skill-progress" data-progress="90%">90%</div></div></div>
+<div class="skill"><div class="skill-name">Inglês Técnico</div><div class="skill-bar"><div class="skill-progress" data-progress="70%">70%</div></div></div>
+<div class="skill"><div class="skill-name">Programação (HTML, CSS, JS, C#, Kotlin, Java)</div><div class="skill-bar"><div class="skill-progress" data-progress="80%">80%</div></div></div>
+</section>
+
+<section id="projects">
+<h2><i class="fas fa-briefcase"></i> Trabalhos e Projetos</h2>
+<div class="cards-container">
+  <div class="flip-card">
+    <div class="flip-card-inner card1">
+      <div class="flip-card-front"><i class="fas fa-users"></i><h3>Registro de Visitantes</h3></div>
+      <div class="flip-card-back">
+        <p>Desenvolvimento de site que possibilita registrar fotos dos visitantes de forma prática.</p>
+        <a href="https://liparini.github.io/Registro-de-Visitantes/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="flip-card">
+    <div class="flip-card-inner card2">
+      <div class="flip-card-front"><i class="fas fa-graduation-cap"></i><h3>Teste Vocacional</h3></div>
+      <div class="flip-card-back">
+        <p>Aplicativo web que ajuda estudantes a descobrirem áreas de interesse e habilidades.</p>
+        <a href="https://liparini.github.io/Teste-Vocacional/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="flip-card">
+    <div class="flip-card-inner card3">
+      <div class="flip-card-front"><i class="fas fa-gamepad"></i><h3>Tabela Verdade - Gameficada</h3></div>
+      <div class="flip-card-back">
+        <p>Jogo educativo para ensinar tabela verdade de forma gamificada e divertida.</p>
+        <a href="https://liparini.github.io/Tabela-Verdade---Gameficada/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="flip-card">
+    <div class="flip-card-inner card4">
+      <div class="flip-card-front"><i class="fas fa-project-diagram"></i><h3>Fluxograma</h3></div>
+      <div class="flip-card-back">
+        <p>Jogo interativo para aprendizado de fluxogramas e lógica de programação.</p>
+        <a href="https://liparini.github.io/fluxograma/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="flip-card">
+    <div class="flip-card-inner card5">
+      <div class="flip-card-front"><i class="fas fa-calculator"></i><h3>Matemática Divertida</h3></div>
+      <div class="flip-card-back">
+        <p>Site lúdico para ensino de matemática para crianças, tornando aprendizado divertido.</p>
+        <a href="https://liparini.github.io/matematica-divertida/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="flip-card">
+    <div class="flip-card-inner card6">
+      <div class="flip-card-front"><i class="fas fa-wallet"></i><h3>Controle de Despesas</h3></div>
+      <div class="flip-card-back">
+        <p>Projeto para controle de despesas de obras de forma organizada e eficiente.</p>
+        <a href="https://liparini.github.io/obras/" target="_blank">Acessar</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="hobbies">
+<h2><i class="fas fa-heart"></i> Lazer e Interesses</h2>
+<div class="hobby-list">
+<div class="hobby-item">Brincar com animais</div>
+<div class="hobby-item">Ir a shows de rock</div>
+<div class="hobby-item">Visitar feiras de tecnologia</div>
+<div class="hobby-item">Participar de feiras Geek</div>
+</div>
+</section>
+
+<section id="contact">
+<h2><i class="fas fa-envelope"></i> Contato</h2>
+<p>Email: <a href="mailto:contato@carol.bhz.br">contato@carol.bhz.br</a></p>
+<p>WhatsApp: <a href="https://wa.me/5531994718000" target="_blank">(31) 99471-8000</a></p>
+</section>
+
+<footer>
+<p>Portfólio - Professora Carol &copy; 2025</p>
+</footer>
+
+<script>
+// Barras de habilidades
+const skillProgress = document.querySelectorAll('.skill-progress');
+window.addEventListener('scroll', () => {
+  skillProgress.forEach(bar => {
+    const top = bar.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50) bar.style.width = bar.getAttribute('data-progress');
+  });
+});
+
+// Partículas interativas com conexão
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+const colors = ['#FFD93D','#FF6B6B','#3DDC97','#9B5DE5','#FF85C0'];
+const mouse = { x:null, y:null, radius:120 };
+window.addEventListener('mousemove', e => { mouse.x=e.x; mouse.y=e.y; });
+
+class Particle {
+  constructor(x,y,size,color,velocity){ this.x=x; this.y=y; this.size=size; this.color=color; this.velocity=velocity; }
+  draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill(); }
+  update(){
+    this.x+=this.velocity.x; this.y+=this.velocity.y;
+    if(this.x<0||this.x>canvas.width)this.velocity.x*=-1;
+    if(this.y<0||this.y>canvas.height)this.velocity.y*=-1;
+    let dx=this.x-mouse.x; let dy=this.y-mouse.y; let dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<mouse.radius){ let angle=Math.atan2(dy,dx); let force=(mouse.radius-dist)/mouse.radius; this.velocity.x+=Math.cos(angle)*force*0.6; this.velocity.y+=Math.sin(angle)*force*0.6; }
+    this.draw();
+  }
+}
+
+function initParticles(num){ particlesArray=[]; for(let i=0;i<num;i++){ let size=Math.random()*3+1; let x=Math.random()*canvas.width; let y=Math.random()*canvas.height; let color=colors[Math.floor(Math.random()*colors.length)]; let velocity={x:(Math.random()-0.5)*1.5,y:(Math.random()-0.5)*1.5}; particlesArray.push(new Particle(x,y,size,color,velocity)); } }
+
+function connectParticles(){
+for(let a=0;a<particlesArray.length;a++){
+for(let b=a;b<particlesArray.length;b++){
+let dx=particlesArray[a].x-particlesArray[b].x;
+let dy=particlesArray[a].y-particlesArray[b].y;
+let distance=Math.sqrt(dx*dx+dy*dy);
+if(distance<100){
+ctx.beginPath();
+ctx.strokeStyle=`rgba(255,255,255,${1-distance/100})`;
+ctx.lineWidth=1;
+ctx.moveTo(particlesArray[a].x,particlesArray[a].y);
+ctx.lineTo(particlesArray[b].x,particlesArray[b].y);
+ctx.stroke();
+ctx.closePath();
+}
+}
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particlesArray.forEach(p=>p.update());
+connectParticles();
+requestAnimationFrame(animate);
+}
+
+initParticles(120);
+animate();
+window.addEventListener('resize',()=>{ canvas.width=window.innerWidth; canvas.height=window.innerHeight; initParticles(120); });
+</script>
+</body>
+</html>
